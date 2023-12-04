@@ -200,7 +200,7 @@ The Home Automation Card can measure eight analog input signals from 0 to 3.3V.
 The analog inputs can be used to measure temperatures using external thermistors. The recommended
 thermistor value is 10Kohms.
 
-### TEMPERATURE MEASUREMENT USING LOWER RESISTANCE THERMISTORS
+TEMPERATURE MEASUREMENT USING LOWER RESISTANCE THERMISTORS
 You can use lower value thermistors by installing an additional pull-up resistor in parallel with the on-
 board 15Kohms. Each input has an 0805 uninstalled resistor for this purpose, as shown in the picture
 bellow.
@@ -211,8 +211,7 @@ When reading analog signals, the Home Automation board responds with the signal 
 will have to compute the corresponding temperature using the table provided by the thermistor
 manufacturer.
 
-### EXAMPLE
-
+EXAMPLE
 To use 1Kohm thermistor, install 2Kohm 0805 resistors on the desired channels. The pull-up resistor will
 be 2Kohms in parallel with 15Kohms, or 1.76Kohms. At ambient temperature, the voltage reading will be
 approximately half scale.
