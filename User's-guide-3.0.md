@@ -148,11 +148,11 @@ has only 3 GPIO pins, labeled GP1, GP2, and GP4.
 
 ![2023-12-04_19-31](https://github.com/SequentMicrosystems/ioplus-rpi/assets/63238534/f46e3a1a-fd3a-4ec7-8c6c-21bb4352764c)
 
-^^GENERAL PURPOSE INPUTS CONFIGURATION^^
+>> GENERAL PURPOSE INPUTS CONFIGURATION
 
 ![2023-12-04_19-34](https://github.com/SequentMicrosystems/ioplus-rpi/assets/63238534/9a698e85-cc33-4075-a083-b1bdf460228d)
 
-^^GENERAL PURPOSE OUTPUTS CONFIGURATION^^
+>> GENERAL PURPOSE OUTPUTS CONFIGURATION
 
 
 ### NORMAL-OPEN RELAYS
@@ -164,11 +164,11 @@ connector. Thus, the board can drive one 4A load, two 2A loads or four 1A loads.
 
 ![2023-12-04_19-37](https://github.com/SequentMicrosystems/ioplus-rpi/assets/63238534/dfe3229d-02e4-4c53-80c1-eb8a1781a54e)
 
-^^ RELAYS 1-4 CONFIGURATION ^^
+>> RELAYS 1-4 CONFIGURATION
 
 ![2023-12-04_19-38](https://github.com/SequentMicrosystems/ioplus-rpi/assets/63238534/10a5d077-28d5-4e6b-a690-1d6495a557dc)
 
-^^ RELAYS 5-8 CONFIGURATION ^^
+>> RELAYS 5-8 CONFIGURATION
 
 
 ### OPTICALLY ISOLATED INPUTS
@@ -178,18 +178,18 @@ a contact closure, an open collector/open drain circuit or a quadrature encoder.
 
 ![2023-12-04_19-38_1](https://github.com/SequentMicrosystems/ioplus-rpi/assets/63238534/e2bfc8d6-e0cb-4642-a9ff-cf3eba2ab2d5)
 
-^^CONTACT CLOSURE CONFIGURATION^^
+>> CONTACT CLOSURE CONFIGURATION
 
 ![2023-12-04_19-39](https://github.com/SequentMicrosystems/ioplus-rpi/assets/63238534/769678a7-cf35-4373-a7f0-083cd9c82fbc)
 
-^^OPEN-DRAIN/OPEN-COLLECTOR CONFIGURATION^^
+>> OPEN-DRAIN/OPEN-COLLECTOR CONFIGURATION
 
 The Home Automation board can count contact closure signals on the rising or falling edge of the signal,
 up to 100 Hz.
 
 ![2023-12-04_19-39_1](https://github.com/SequentMicrosystems/ioplus-rpi/assets/63238534/827b7fb3-75ca-4137-abcf-3fd8e5144c12)
 
-QUADRATURE ENCODER CONFIGURATION
+>> QUADRATURE ENCODER CONFIGURATION
 
 
 ### 0-3.3V ANALOG INPUTS
@@ -198,11 +198,11 @@ The Home Automation Card can measure eight analog input signals from 0 to 3.3V.
 
 ![2023-12-04_19-40](https://github.com/SequentMicrosystems/ioplus-rpi/assets/63238534/3d7e8916-d860-46cd-872d-458c8004ed45)
 
-^^ANALOG INPUTS CONFIGURATION^^
+>> ANALOG INPUTS CONFIGURATION
 
 ![2023-12-04_19-41](https://github.com/SequentMicrosystems/ioplus-rpi/assets/63238534/bec6cc09-40c0-48a3-982f-4cf5a44f7c98)
 
-^^TEMPERATURE MEASUREMENT CONFIGURATION (4 OF 8 CHANNELS)^^
+>> TEMPERATURE MEASUREMENT CONFIGURATION (4 OF 8 CHANNELS)
 
 The analog inputs can be used to measure temperatures using external thermistors. The recommended
 thermistor value is 10Kohms.
@@ -252,7 +252,7 @@ supply must be able to provide the current required by the sum of the four loads
 
 ![2023-12-04_19-44_1](https://github.com/SequentMicrosystems/ioplus-rpi/assets/63238534/73eb4c92-dba7-425c-a9bf-08434b65b3d8)
 
-^^OPEN DRAIN OUTPUTS CONFIGURATION^^
+>> OPEN DRAIN OUTPUTS CONFIGURATION
 
 ### SPECIFICATIONS
 **ON BOARD RESETTABLE FUSE**: 3A
