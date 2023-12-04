@@ -72,8 +72,9 @@ The Open Drain Outputs can be used to control analog or digital loads up to 24V 
   2. Enable I2C communication on Raspberry Pi using raspi-config.
   3. Install the software from github.com:
 ```bash
+cd
 git clone https://github.com/SequentMicrosystems/ioplus-rpi.git
-cd /home/pi/ioplus-rpi
+cd ~/ioplus-rpi
 sudo make install
 ioplus
 ```
@@ -145,8 +146,6 @@ has only 3 GPIO pins, labeled GP1, GP2, and GP4.
 ![2023-12-04_19-34](https://github.com/SequentMicrosystems/ioplus-rpi/assets/63238534/9a698e85-cc33-4075-a083-b1bdf460228d)
 
 ^^GENERAL PURPOSE OUTPUTS CONFIGURATION^^
-
-AAAAAAAAAAAAAAAAAAAAAAA
 
 
 ### NORMAL-OPEN RELAYS
@@ -293,34 +292,27 @@ Raspberry Pi.
 ```bash
 sudo raspi-config
 ```
-1. Change User Password Change password for default user
-2. Network Options Configure network settings
-3. Boot Options Configure options for start-up
-4. Localisation Options Set up language and regional settings to match..
-5. Interfacing Options Configure connections to peripherals
-6. Overclock Configure overclocking for your Pi
-7. Advanced Options Configure advanced settings
-8. Update Update this tool to the latest version
-9. About raspi-config Information about this configuration
-P1 Camera Enable/Disable connection to the Raspberry Pi Camera
-P2 SSH Enable/Disable remote command line access to your Pi
-P3 VNC Enable/Disable graphical remote access to your Pi using...
-P4 SPI Enable/Disable automatic loading of SPI kernel module
-P5 I2C Enable/Disable automatic loading of I2C kernel module
-P6 Serial Enable/Disable shell and kernel messages to the serial port
-P7 1-Wire Enable/Disable one-wire interface
-P8 Remote GPIO Enable/Disable remote access to GPIO pins
-3. Install the Home Automation software from github.com:
-~$ git clone https://github.com/SequentMicrosystems/ioplus-rpi.git
-5. ~$ cd /home/pi/ioplus-rpi
-6. ~/ioplus-rpi$ sudo make install
-7. ~/ioplus-rpi$ ioplus
-The program will respond with a list of available commands.
-Type "ioplus -h" for online help.
-After installing the software, you can update it to the latest version with the commands:
-1. ~$ cd /home/pi/ioplus-rpi
-2. ~/ioplus-rpi$ git pull
-3. ~/ioplus-rpi$ sudo make install
+
+![2023-12-04_19-56](https://github.com/SequentMicrosystems/ioplus-rpi/assets/63238534/9d883c0b-9eb9-4902-ad96-d86923c84aef)
+
+![2023-12-04_19-57](https://github.com/SequentMicrosystems/ioplus-rpi/assets/63238534/b8744097-1821-44a4-ba3f-3cfb5255c7c2)
+
+![2023-12-04_19-58](https://github.com/SequentMicrosystems/ioplus-rpi/assets/63238534/49451b08-fef6-4bb4-95df-2ae1f0ce5b5c)
+
+2. Install CLI from github:
+```bash
+cd
+git clone https://github.com/SequentMicrosystems/ioplus-rpi.git
+cd ~/ioplus-rpi
+sudo make install
+ioplus
+```
+
+```bash
+cd ~/ioplus-rpi
+git pull
+sudo make install
+```
 
 ### ANALOG INPUTS/OUTPUTS CALIBRATION
 All the analog inputs and outputs are calibrated at the factory within ±1%, but firmware commands
@@ -370,14 +362,21 @@ Insert the loopback card into the IO Connector of the Home Automation Card and r
 ioplus <stack> iotest <test>
 The optional <test> parameter indicates the number of the test to be run. If not specified, the software
 tries to find the cable and perform the required test. The parameter can have the values 1, 2 or 3.
-Page 20 of 21
+
 TEST 1: Self test the GPIOs and Opto-isolated Inputs 1-4 using Relays 1-4. Insert the cable as shown.
 Connectors can be plugged into the Home Automation Card in any order. Run the command
 ioplus <stack> iotest 1
+
+![2023-12-04_19-54](https://github.com/SequentMicrosystems/ioplus-rpi/assets/63238534/d3145fe2-8a29-423d-8942-b5c44a6e7374)
+
 TEST 2: Self test the Analog Inputs using the Analog Outputs. Insert the cable as shown. Again,
 connectors can be plugged in any order. Run the command
 ioplus <stack> iotest 2
-Page 21 of 21
+
+![2023-12-04_19-54_1](https://github.com/SequentMicrosystems/ioplus-rpi/assets/63238534/e2346ed5-4507-4b45-bd8e-774ae8c20fcd)
+
 TEST 3: Self test the Open Drain outputs and Opto-Inputs 5-8 using Relays 5-8. Insert the cable as shown
 in any order and run the command
 ioplus <stack> iotest 3
+
+![2023-12-04_19-55](https://github.com/SequentMicrosystems/ioplus-rpi/assets/63238534/e426421d-bb3e-4d2b-81b8-a0711fea2a34)
