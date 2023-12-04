@@ -13,6 +13,7 @@ power up to 24V). Control four light dimmers using 0-10V outputs.
 
 
 ### FEATURES
+
 - Eight relays with status LEDs and pluggable connectors
 - Eight layer stackable
 - Eight 12-bit A/D inputs
@@ -46,6 +47,7 @@ The Open Drain Outputs can be used to control analog or digital loads up to 24V 
 
 
 ### WHAT IS IN YOUR KIT
+
 1. 3-RELAYS Card for Raspberry Pi
 
 ![2023-12-04_19-11](https://github.com/SequentMicrosystems/ioplus-rpi/assets/63238534/d4a1346f-0345-4103-b53b-cec96a364fc7)
@@ -68,6 +70,7 @@ The Open Drain Outputs can be used to control analog or digital loads up to 24V 
 
 
 ### QUICK START-UP GUIDE
+
   1. Plug your Home Automation Card on top of your Raspberry Pi and power up the system.
   2. Enable I2C communication on Raspberry Pi using raspi-config.
   3. Install the software from github.com:
@@ -91,6 +94,7 @@ Eight LEDs (LED R1-R8) indicate the status of their respective relay. An LED is 
 relay is energized.
 
 ### STACK LEVEL JUMPERS
+
 The Home Automation Card is controlled by Raspberry Pi using only the I2C interface. It occupies the
 address space 0x28 - 0x2F. The local address can be configured using the Stack Level Jumpers. Two
 jumpers are provided for your convenience. A maximum stack of eight cards require a total of 12
@@ -103,6 +107,7 @@ the stack level, as shown below:
 
 
 ### POWER REQUIREMENTS
+
 The Home Automation Card requires +5V power, supplied either from the Raspberry Pi expansion bus,
 or from its own power connector. The on-board relays are powered by the +5V. A local 3.3V regulator
 powers the rest of the circuits (see Schematics).
@@ -120,6 +125,7 @@ supply rated 5A or higher, with a split cable to power multiple cards.
 
 
 ### HARDWARE WATCHDOG
+
 The Home Automation Card contains a built-in hardware watchdog which will guarantee that your
 mission-critical project will recover and continue running even if Raspberry Pi software hangs up. After
 power up the watchdog is disabled, and becomes active after it receives the first reset.
@@ -132,6 +138,7 @@ Page 9 of 21
 
 
 ### GPIO INPUTS/OUTPUTS
+
 The GPIO outputs are connected directly to the local processor with 51 Ohms resistors. They can be
 used to set or read 0-3.3V digital signals.
 
@@ -201,6 +208,7 @@ The analog inputs can be used to measure temperatures using external thermistors
 thermistor value is 10Kohms.
 
 TEMPERATURE MEASUREMENT USING LOWER RESISTANCE THERMISTORS
+
 You can use lower value thermistors by installing an additional pull-up resistor in parallel with the on-
 board 15Kohms. Each input has an 0805 uninstalled resistor for this purpose, as shown in the picture
 bellow.
@@ -212,6 +220,7 @@ will have to compute the corresponding temperature using the table provided by t
 manufacturer.
 
 EXAMPLE
+
 To use 1Kohm thermistor, install 2Kohm 0805 resistors on the desired channels. The pull-up resistor will
 be 2Kohms in parallel with 15Kohms, or 1.76Kohms. At ambient temperature, the voltage reading will be
 approximately half scale.
@@ -286,6 +295,7 @@ Raspberry Pi.
 
 
 ### SOFTWARE SETUP
+
 1. Have your Raspberry Pi ready with the latest OS.
 2. Enable I2C communication:
 ```bash
@@ -314,6 +324,7 @@ sudo make install
 ```
 
 ### ANALOG INPUTS/OUTPUTS CALIBRATION
+
 All the analog inputs and outputs are calibrated at the factory within ±1%, but firmware commands
 permit you to re-calibrate the board, or to calibrate it to better match your requirements. Each input is
 calibrated at two points and the internal software interpolates the voltage linearly between these two
@@ -342,6 +353,7 @@ CALIBRATE 0-10V HIGH LIMIT: ioplus <stack> cuout <channel> <actual_value>
 RESET CALIBRATION OF 0-10V OUTPUTS: ioplus <stack> rcuout
 
 ### HOME AUTOMATION CARD SELF TEST
+
 The firmware has two commands for self testing the card. Perform these tests only after power up, with
 all I/O connectors removed.
 SELF TESTING THE RELAYS
