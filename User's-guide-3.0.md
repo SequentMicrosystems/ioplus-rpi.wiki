@@ -156,11 +156,11 @@ has only 3 GPIO pins, labeled GP1, GP2, and GP4.
 
 ![2023-12-04_19-31](https://github.com/SequentMicrosystems/ioplus-rpi/assets/63238534/f46e3a1a-fd3a-4ec7-8c6c-21bb4352764c)
 
->> GENERAL PURPOSE INPUTS CONFIGURATION
+>> General purpose inputs configuration
 
 ![2023-12-04_19-34](https://github.com/SequentMicrosystems/ioplus-rpi/assets/63238534/9a698e85-cc33-4075-a083-b1bdf460228d)
 
->> GENERAL PURPOSE OUTPUTS CONFIGURATION
+>> General purpose outputs configuration
 
 
 ## Normal-open Relays
@@ -172,11 +172,11 @@ connector. Thus, the board can drive one 4A load, two 2A loads or four 1A loads.
 
 ![2023-12-04_19-37](https://github.com/SequentMicrosystems/ioplus-rpi/assets/63238534/dfe3229d-02e4-4c53-80c1-eb8a1781a54e)
 
->> RELAYS 1-4 CONFIGURATION
+>> Relays 1-4 configuration
 
 ![2023-12-04_19-38](https://github.com/SequentMicrosystems/ioplus-rpi/assets/63238534/10a5d077-28d5-4e6b-a690-1d6495a557dc)
 
->> RELAYS 5-8 CONFIGURATION
+>> Relays 5-8 configuration
 
 ## Optically Isolated Inputs
 
@@ -185,18 +185,18 @@ a contact closure, an open collector/open drain circuit or a quadrature encoder.
 
 ![2023-12-04_19-38_1](https://github.com/SequentMicrosystems/ioplus-rpi/assets/63238534/e2bfc8d6-e0cb-4642-a9ff-cf3eba2ab2d5)
 
->> CONTACT CLOSURE CONFIGURATION
+>> Contact Closure Configuration
 
 ![2023-12-04_19-39](https://github.com/SequentMicrosystems/ioplus-rpi/assets/63238534/769678a7-cf35-4373-a7f0-083cd9c82fbc)
 
->> OPEN-DRAIN/OPEN-COLLECTOR CONFIGURATION
+>> Open-Drain/Open-Collector Configuration
 
 The Home Automation board can count contact closure signals on the rising or falling edge of the signal,
 up to 100 Hz.
 
 ![2023-12-04_19-39_1](https://github.com/SequentMicrosystems/ioplus-rpi/assets/63238534/827b7fb3-75ca-4137-abcf-3fd8e5144c12)
 
->> QUADRATURE ENCODER CONFIGURATION
+>> Quadrature Encoder Configuration
 
 
 ## 0-3.3V Analog Inputs
@@ -205,16 +205,17 @@ The Home Automation Card can measure eight analog input signals from 0 to 3.3V.
 
 ![2023-12-04_19-40](https://github.com/SequentMicrosystems/ioplus-rpi/assets/63238534/3d7e8916-d860-46cd-872d-458c8004ed45)
 
->> ANALOG INPUTS CONFIGURATION
+>> Analog Inputs Configuration
 
 ![2023-12-04_19-41](https://github.com/SequentMicrosystems/ioplus-rpi/assets/63238534/bec6cc09-40c0-48a3-982f-4cf5a44f7c98)
 
->> TEMPERATURE MEASUREMENT CONFIGURATION (4 OF 8 CHANNELS)
+>> Temperature Measurement Configuration (4 of 8 channels)
 
 The analog inputs can be used to measure temperatures using external thermistors. The recommended
 thermistor value is 10Kohms.
 
-TEMPERATURE MEASUREMENT USING LOWER RESISTANCE THERMISTORS
+
+### Temperature Measurement Using Lower Resistance Thermistors
 
 You can use lower value thermistors by installing an additional pull-up resistor in parallel with the on-
 board 15Kohms. Each input has an 0805 uninstalled resistor for this purpose, as shown in the picture
@@ -226,7 +227,7 @@ When reading analog signals, the Home Automation board responds with the signal 
 will have to compute the corresponding temperature using the table provided by the thermistor
 manufacturer.
 
-EXAMPLE
+### Example
 
 To use 1Kohm thermistor, install 2Kohm 0805 resistors on the desired channels. The pull-up resistor will
 be 2Kohms in parallel with 15Kohms, or 1.76Kohms. At ambient temperature, the voltage reading will be
@@ -260,39 +261,39 @@ supply must be able to provide the current required by the sum of the four loads
 
 ![2023-12-04_19-44_1](https://github.com/SequentMicrosystems/ioplus-rpi/assets/63238534/73eb4c92-dba7-425c-a9bf-08434b65b3d8)
 
->> OPEN DRAIN OUTPUTS CONFIGURATION
+>> Open Drain Outputs Configuration
 
 
 ## Specifications
 
-**ON BOARD RESETTABLE FUSE**: 3A
+**On board resettable fuse**: 3A
 
-**OPEN DRAIN OUTPUTS**:
+**Open Drain Outputs**:
 - Maximum output current: 4A
 - Maximum output voltage: 24V
 - PWM frequency: 48KHz
 
-**ANALOG INPUTS**:
+**Analog Inputs**:
 - Maximum input voltage: 3.3V
 - Input Impedance: 50 KΩ
 - Resolution: 12 bits
 - Sample rate: 250 samples/sec.
 
-**GPIO LINES**:
+**Gpio Lines**:
 - Directly from the on-board STM32F030 microprocessor under control of the software
 
-**DAC OUTPUTS**:
+**Dac Outputs**:
 - Resistive load: Minimum 1 KΩ
 - Accuracy: ±1%
 
-**OPTO-ISOLATED INPUTS**:
+**Opto-Isolated Inputs**:
 - Pull-up Resistor: 1K @ 5V
 - Isolation Resistance: Minimum 10 12 Ω
 
-**RELAY OUTPUTS**:
+**Relay Outputs**:
 - Maximum current/voltage: 5A/48V
 
-**POWER CONSUMPTION**:
+**Power Consumption**:
 - 50 mA @ +5V (all relays OFF)
 - 750 mA @ +5V (all relays ON)
 
@@ -367,50 +368,52 @@ then routing the calibrated outputs to corresponding inputs. The following comma
 calibration:
 
 Apply 0.1V to Analog Inputs
-CALIBRATE ANALOG INPUTS TO LOW LIMIT:
+
+Calibrate analog inputs to low limit:
 
 ```bash
 ioplus <stack> cuin <channel> 0.1
 ```
 
 Apply 3.2V to Analog Inputs
-CALIBRATE ANALOG INPUTS TO HIGH LIMIT:
+
+Calibrate analog inputs to high limit
 
 ```bash
 ioplus <stack> cuin <channel> 3.2
 ```
 
-RESET CALIBRATION OF ANALOG INPUTS:
+Reset calibration of analog inputs:
 
 ```bash
 ioplus <stack> rcuin
 ```
 
-SET 0-10V OUTPUTS TO LOW LIMIT:
+Set 0-10V outputs to low limit:
 
 ```bash
 ioplus <stack> uout <channel> 0.5
 ```
 
-CALIBRATE 0-10V LOW LIMIT:
+Calibrate 0-10V outputs' low limit:
 
 ```bash
 ioplus <stack> cuout <channel> <actual_value>
 ```
 
-SET 0-10V OUTPUTS TO HIGH LIMIT:
+Set 0-10V outputs to high limit:
 
 ```bash
 ioplus <stack> uout <channel> 9.5
 ```
 
-CALIBRATE 0-10V HIGH LIMIT:
+Calibrate 0-10V outputs' high limit:
 
 ```bash
 ioplus <stack> cuout <channel> <actual_value>
 ```
 
-RESET CALIBRATION OF 0-10V OUTPUTS:
+Reset calibration of 0-10V outputs:
 
 ```bash
 ioplus <stack> rcuout
