@@ -1,4 +1,4 @@
-### GENERAL DESCRIPTION
+## General Description
 
 ![2023-12-04_19-04](https://github.com/SequentMicrosystems/ioplus-rpi/assets/63238534/6866bbf6-500e-4c1a-9d66-31d746c5b1f2)
 
@@ -12,7 +12,7 @@ software lockup. Control four-light systems with the four PWM open-drain outputs
 power up to 24V). Control four light dimmers using 0-10V outputs.
 
 
-### FEATURES
+## Features
 
 - Eight relays with status LEDs and pluggable connectors
 - Eight layer stackable
@@ -47,7 +47,7 @@ The DAC outputs can be used to control 0-10V dimmers, using the on-board 12V pow
 The Open Drain Outputs can be used to control analog or digital loads up to 24V and 4A.
 
 
-### WHAT IS IN YOUR KIT
+## What's in Your Kit
 
 1. 3-RELAYS Card for Raspberry Pi
 
@@ -70,7 +70,7 @@ The Open Drain Outputs can be used to control analog or digital loads up to 24V 
   f. Two jumpers for the stack level
 
 
-### QUICK START-UP GUIDE
+## Quick Start-up Guide
 
   1. Plug your Home Automation Card on top of your Raspberry Pi and power up the system.
   2. Enable I2C communication on Raspberry Pi using raspi-config.
@@ -85,7 +85,7 @@ ioplus
 The program will respond with a list of available commands.
 
 
-### BOARD LAYOUT
+## Board Layout
 
 ![2023-12-04_19-28](https://github.com/SequentMicrosystems/ioplus-rpi/assets/63238534/d3374a67-2509-4084-b7be-989c85e02683)
 
@@ -94,7 +94,7 @@ Automation Cards can be stacked on top of one Raspberry Pi.
 Eight LEDs (LED R1-R8) indicate the status of their respective relay. An LED is lit when the corresponding
 relay is energized.
 
-### STACK LEVEL JUMPERS
+## Stack Level Jumpers
 
 The Home Automation Card is controlled by Raspberry Pi using only the I2C interface. It occupies the
 address space 0x28 - 0x2F. The local address can be configured using the Stack Level Jumpers. Two
@@ -108,7 +108,7 @@ the stack level, as shown below:
 ![2023-12-04_19-30](https://github.com/SequentMicrosystems/ioplus-rpi/assets/63238534/4529e57a-bd2b-41ff-b40d-02e5c57c24e1)
 
 
-### POWER REQUIREMENTS
+## Power Requirements
 
 The Home Automation Card requires +5V power, supplied either from the Raspberry Pi expansion bus,
 or from its own power connector. The on-board relays are powered by the +5V. A local 3.3V regulator
@@ -131,7 +131,7 @@ If your application requires more relays to be ON at the same time, we recommend
 supply rated 5A or higher, with a split cable to power multiple cards.
 
 
-### HARDWARE WATCHDOG
+## Hardware Watchdog
 
 The Home Automation Card contains a built-in hardware watchdog which will guarantee that your
 mission-critical project will recover and continue running even if Raspberry Pi software hangs up. After
@@ -145,7 +145,7 @@ The timer period after power up and the active timer period can be set from the 
 watchdog commands are described by the online help function.
 
 
-### GPIO INPUTS/OUTPUTS
+## GPIO Inputs/Outputs
 
 The GPIO outputs are connected directly to the local processor with 51 Ohms resistors. They can be
 used to set or read 0-3.3V digital signals.
@@ -163,7 +163,7 @@ has only 3 GPIO pins, labeled GP1, GP2, and GP4.
 >> GENERAL PURPOSE OUTPUTS CONFIGURATION
 
 
-### NORMAL-OPEN RELAYS
+## Normal-open Relays
 
 Eight on-board relays are wired in groups of four to two connectors. Each connector has one common
 port and four normal-open relay contacts. Due to the trace width and gap limitations, relay contacts are
@@ -178,8 +178,7 @@ connector. Thus, the board can drive one 4A load, two 2A loads or four 1A loads.
 
 >> RELAYS 5-8 CONFIGURATION
 
-
-### OPTICALLY ISOLATED INPUTS
+## Optically Isolated Inputs
 
 The optical inputs have 1K series resistor connected to the 5V power supply. Inputs can be used to sense
 a contact closure, an open collector/open drain circuit or a quadrature encoder.
@@ -200,7 +199,7 @@ up to 100 Hz.
 >> QUADRATURE ENCODER CONFIGURATION
 
 
-### 0-3.3V ANALOG INPUTS
+## 0-3.3V Analog Inputs
 
 The Home Automation Card can measure eight analog input signals from 0 to 3.3V.
 
@@ -234,7 +233,7 @@ be 2Kohms in parallel with 15Kohms, or 1.76Kohms. At ambient temperature, the vo
 approximately half scale.
 
 
-### 0-10V OUTPUTS/LIGHT DIMMERS
+## 0-10V Outputs/Light Dimmers
 
 There are two accepted standards for 0-10V dimmers: the IEC standard for current sink controls, 60929
 Annex E, and the ESTA E1.3 standard for current source controls. Both standards call for a maximum
@@ -246,13 +245,13 @@ connect up to five Dimmer Controllers on each channel, for a total of 20 dimmabl
 
 ![2023-12-04_19-44](https://github.com/SequentMicrosystems/ioplus-rpi/assets/63238534/57ed4c53-b454-44c1-a8eb-a98c698e7eea)
 
-### LIGHT DIMMERS CONFIGURATION
+## Light Dimmers Configuration
 
 The Home Automation Card can control any four industrial control devices which requires 0-10V and
 less than 10mA per channel.
 
 
-### OPEN DRAIN OUTPUTS WITH PWM
+## Open Drain Outputs With PWM
 
 Use this configuration to power loads up to 4A. You must provide the external power supply of up to
 24V. You can use the command system to turn the outputs on and off, or proportional control using
@@ -264,7 +263,7 @@ supply must be able to provide the current required by the sum of the four loads
 >> OPEN DRAIN OUTPUTS CONFIGURATION
 
 
-### SPECIFICATIONS
+## Specifications
 
 **ON BOARD RESETTABLE FUSE**: 3A
 
@@ -304,7 +303,7 @@ user’s responsibility to maintain input and output voltages and currents withi
 the manufacturer’s documentation.
 
 
-### MECHANICAL SPECIFICATIONS
+## Mechanical Specifications
 
 Home Automation and its compatible add-on cards can be mounted in any order. You may also intermix
 cards from other vendors, assuming they do not use the same I2C address (see STACK LEVEL JUMPERS
@@ -313,7 +312,7 @@ from the same supply, and that the Home Automation Card being powered is the car
 Raspberry Pi.
 
 
-### SOFTWARE SETUP
+## Software Setup
 
 1. Have your Raspberry Pi ready with the latest OS.
 
@@ -345,7 +344,7 @@ git pull
 sudo make install
 ```
 
-### ANALOG INPUTS/OUTPUTS CALIBRATION
+## Analog Inputs/Outputs Calibration
 
 All the analog inputs and outputs are calibrated at the factory within ±1%, but firmware commands
 permit you to re-calibrate the board, or to calibrate it to better match your requirements. Each input is
@@ -417,7 +416,7 @@ RESET CALIBRATION OF 0-10V OUTPUTS:
 ioplus <stack> rcuout
 ```
 
-### HOME AUTOMATION CARD SELF TEST
+## Home Automation Card Self Test
 
 The firmware has two commands for self testing the card. Perform these tests only after power up, with
 all I/O connectors removed.
