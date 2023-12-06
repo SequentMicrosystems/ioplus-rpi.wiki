@@ -364,56 +364,59 @@ calibration by typing the wrong command, a RESET command can be used to reset al
 corresponding group to factory values. After RESET calibration can be restarted.
 
 The board can be calibrated without an external voltage reference, by first calibrating the outputs and
-then routing the calibrated outputs to corresponding inputs. The following commands are available for
-calibration:
+then routing the calibrated outputs to corresponding inputs.
 
-Apply 0.1V to Analog Inputs
+### Inputs' calibration
 
-Calibrate analog inputs to low limit:
+1. Apply 0.1V to Analog Inputs
+
+2. Calibrate analog inputs' low limit:
 
 ```bash
 ioplus <stack> cuin <channel> 0.1
 ```
 
-Apply 3.2V to Analog Inputs
+3. Apply 3.2V to Analog Inputs
 
-Calibrate analog inputs to high limit
+4. Calibrate analog inputs' high limit
 
 ```bash
 ioplus <stack> cuin <channel> 3.2
 ```
 
-Reset calibration of analog inputs:
+### Reset calibration of analog inputs:
 
 ```bash
 ioplus <stack> rcuin
 ```
 
-Set 0-10V outputs to low limit:
+### Calibrate outputs
+
+1. Set 0-10V outputs to low limit:
 
 ```bash
 ioplus <stack> uout <channel> 0.5
 ```
 
-Calibrate 0-10V outputs' low limit:
+2. Calibrate 0-10V outputs' low limit:
 
 ```bash
 ioplus <stack> cuout <channel> <actual_value>
 ```
 
-Set 0-10V outputs to high limit:
+3. Set 0-10V outputs to high limit:
 
 ```bash
 ioplus <stack> uout <channel> 9.5
 ```
 
-Calibrate 0-10V outputs' high limit:
+4. Calibrate 0-10V outputs' high limit:
 
 ```bash
 ioplus <stack> cuout <channel> <actual_value>
 ```
 
-Reset calibration of 0-10V outputs:
+### Reset calibration of 0-10V outputs:
 
 ```bash
 ioplus <stack> rcuout
@@ -424,7 +427,7 @@ ioplus <stack> rcuout
 The firmware has two commands for self testing the card. Perform these tests only after power up, with
 all I/O connectors removed.
 
-SELF TESTING THE RELAYS
+### Self testing relays
 
 Run the command:
 
@@ -436,7 +439,7 @@ The card will turn all the relays on, in numerical order, at 150mS interval, and
 with the same frequency. The command runs until you stop it from the keyboard. You can hear the
 relays closures and can watch the corresponding LED's lighting.
 
-SELF TESTING WITH THE LOOPBACK CABLE.
+### Self testing with the loopback cable
 
 All inputs, outputs and relay contacts can be tested using a 3 connector loopback cable as shown below.
 You can buy the cable from us, or make it yourself using 3 of the 9 connector plugs provided (assuming
