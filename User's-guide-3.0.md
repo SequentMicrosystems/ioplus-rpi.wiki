@@ -3,7 +3,7 @@
 ![2023-12-04_19-04](https://github.com/SequentMicrosystems/ioplus-rpi/assets/63238534/6866bbf6-500e-4c1a-9d66-31d746c5b1f2)
 
 The Home Automation Card is a stackable expansion card for Raspberry Pi. The card is compatible with
-all Raspberry Pi versions from Zero to 4. It provides the ideal solution for your Raspberry Pi Home
+all Raspberry Pi versions from Zero to 5. It provides the ideal solution for your Raspberry Pi Home
 Automation projects. Read temperatures in up to 8 zones with analog inputs. Control your heating and
 cooling system with the 8 onboard relays. Add another 8-RELAYS to control your sprinklers, or 4-
 RELAYS to control high voltage appliances. Use the 8 optically isolated digital inputs for your security
@@ -42,6 +42,7 @@ Up to eight Home Automation Cards can be stacked on top of one Raspberry Pi. Eac
 with a 32-bit STM processor running at 48MHz. The Home Automation Cards share a serial I2C bus using
 only two of the Raspberry Pi’s GPIO pins to manage all eight cards. This feature leaves the remaining 24
 GPIOs available for the user.
+
 The DAC outputs can be used to control 0-10V dimmers, using the on-board 12V power supply.
 The Open Drain Outputs can be used to control analog or digital loads up to 24V and 4A.
 
@@ -99,6 +100,7 @@ The Home Automation Card is controlled by Raspberry Pi using only the I2C interf
 address space 0x28 - 0x2F. The local address can be configured using the Stack Level Jumpers. Two
 jumpers are provided for your convenience. A maximum stack of eight cards require a total of 12
 jumpers.
+
 Up to eight Home Automation Cards may be stacked on your Raspberry Pi module. Cards can be
 installed on Raspberry Pi in any order. The 3 position jumper installed in the middle of the card selects
 the stack level, as shown below:
@@ -111,15 +113,20 @@ the stack level, as shown below:
 The Home Automation Card requires +5V power, supplied either from the Raspberry Pi expansion bus,
 or from its own power connector. The on-board relays are powered by the +5V. A local 3.3V regulator
 powers the rest of the circuits (see Schematics).
+
 Raspberry Pi current consumption: 250 mA @ +5V (could be as high as 2A)
+
 Home Automation current consumption: 50 mA @ +5V (all relays OFF)
+
 750 mA @ +5V (all relays ON)
+
 The power connector can handle up to 8A and is protected by a 3A resettable fuse We recommend
 using a 5V regulated power supply rated at 4A or higher. The power connector has reverse polarity
 protection. If you apply the power incorrectly the board will not be damaged but will not work.
 The Home Automation Card can be stacked up to eight levels. A multi-stack configuration can be
 powered from any of the cards. An eight stack needs 400 mA for electronic circuits, leaving 2.5A for
 relays. With some margin of error, not more than 24 relays can be ON at the same time.
+
 If your application requires more relays to be ON at the same time, we recommend using a power
 supply rated 5A or higher, with a split cable to power multiple cards.
 
@@ -129,12 +136,13 @@ supply rated 5A or higher, with a split cable to power multiple cards.
 The Home Automation Card contains a built-in hardware watchdog which will guarantee that your
 mission-critical project will recover and continue running even if Raspberry Pi software hangs up. After
 power up the watchdog is disabled, and becomes active after it receives the first reset.
+
 The default timeout is 120 seconds. Once activated, if it does not receive a subsequent reset from
 Raspberry Pi within 2 minutes, the watchdog cuts the power and restores it after 10 seconds.
+
 Raspberry Pi needs to issue a reset command on the I2C port before the timer on the watchdog expires.
 The timer period after power up and the active timer period can be set from the command line. All the
 watchdog commands are described by the online help function.
-Page 9 of 21
 
 
 ### GPIO INPUTS/OUTPUTS
@@ -232,6 +240,7 @@ There are two accepted standards for 0-10V dimmers: the IEC standard for current
 Annex E, and the ESTA E1.3 standard for current source controls. Both standards call for a maximum
 current of 2mA per channel. The Home Automation Card has an on-board 12V power supply and
 supports both standards.
+
 The Home Automation Card can supply up to 10mA on each of the four DAC outputs. Thus, you can
 connect up to five Dimmer Controllers on each channel, for a total of 20 dimmable lights.
 
@@ -254,30 +263,40 @@ supply must be able to provide the current required by the sum of the four loads
 
 >> OPEN DRAIN OUTPUTS CONFIGURATION
 
+
 ### SPECIFICATIONS
+
 **ON BOARD RESETTABLE FUSE**: 3A
+
 **OPEN DRAIN OUTPUTS**:
 - Maximum output current: 4A
 - Maximum output voltage: 24V
 - PWM frequency: 48KHz
+
 **ANALOG INPUTS**:
 - Maximum input voltage: 3.3V
 - Input Impedance: 50 KΩ
 - Resolution: 12 bits
 - Sample rate: 250 samples/sec.
+
 **GPIO LINES**:
 - Directly from the on-board STM32F030 microprocessor under control of the software
+
 **DAC OUTPUTS**:
 - Resistive load: Minimum 1 KΩ
 - Accuracy: ±1%
+
 **OPTO-ISOLATED INPUTS**:
 - Pull-up Resistor: 1K @ 5V
 - Isolation Resistance: Minimum 10 12 Ω
-**RELAY OUTPUTS**
+
+**RELAY OUTPUTS**:
 - Maximum current/voltage: 5A/48V
+
 **POWER CONSUMPTION**:
 - 50 mA @ +5V (all relays OFF)
 - 750 mA @ +5V (all relays ON)
+
 For details on connecting to the various inputs and outputs of the Home Automation the user should
 refer to the schematics provided here and to the data sheets for the device implementing specific the
 input or output (e.g. for the Opto-Isolated Inputs one would refer to the TLP-29104 data sheet.) It is the
@@ -297,7 +316,9 @@ Raspberry Pi.
 ### SOFTWARE SETUP
 
 1. Have your Raspberry Pi ready with the latest OS.
+
 2. Enable I2C communication:
+
 ```bash
 sudo raspi-config
 ```
@@ -309,6 +330,7 @@ sudo raspi-config
 ![2023-12-04_19-58](https://github.com/SequentMicrosystems/ioplus-rpi/assets/63238534/49451b08-fef6-4bb4-95df-2ae1f0ce5b5c)
 
 2. Install CLI from github:
+
 ```bash
 cd
 git clone https://github.com/SequentMicrosystems/ioplus-rpi.git
@@ -331,38 +353,89 @@ calibrated at two points and the internal software interpolates the voltage line
 points. Calibration data is stored in on-board Flash ROM. For the best accuracy you should select one
 point close to the low end of the range of expected inputs or output and the other at the high end of the
 range.
+
 To calibrate the inputs, the user must provide and accurate DC voltage. (Example: to calibrate 0-3.3V
 inputs, the user must provide an adjustable power supply). To calibrate the outputs, the user must issue
 a command to set the output to a desired value, measure the result and issue the calibration command
 to store the value.
+
 The values are stored in flash and the input curve is assumed to be linear. If a mistake is made during
 calibration by typing the wrong command, a RESET command can be used to reset all the channels in the
 corresponding group to factory values. After RESET calibration can be restarted.
+
 The board can be calibrated without an external voltage reference, by first calibrating the outputs and
 then routing the calibrated outputs to corresponding inputs. The following commands are available for
 calibration:
+
 Apply 0.1V to Analog Inputs
-CALIBRATE ANALOG INPUTS TO LOW LIMIT: ioplus <stack> cuin <channel> 0.1
+CALIBRATE ANALOG INPUTS TO LOW LIMIT:
+
+```bash
+ioplus <stack> cuin <channel> 0.1
+```
+
 Apply 3.2V to Analog Inputs
-CALIBRATE ANALOG INPUTS TO HIGH LIMIT: ioplus <stack> cuin <channel> 3.2
-RESET CALIBRATION OF ANALOG INPUTS: ioplus <stack> rcuin
-SET 0-10V OUTPUTS TO LOW LIMIT: ioplus <stack> uout <channel> 0.5
-CALIBRATE 0-10V LOW LIMIT: ioplus <stack> cuout <channel> <actual_value>
-SET 0-10V OUTPUTS TO HIGH LIMIT: ioplus <stack> uout <channel> 9.5
-CALIBRATE 0-10V HIGH LIMIT: ioplus <stack> cuout <channel> <actual_value>
-RESET CALIBRATION OF 0-10V OUTPUTS: ioplus <stack> rcuout
+CALIBRATE ANALOG INPUTS TO HIGH LIMIT:
+
+```bash
+ioplus <stack> cuin <channel> 3.2
+```
+
+RESET CALIBRATION OF ANALOG INPUTS:
+
+```bash
+ioplus <stack> rcuin
+```
+
+SET 0-10V OUTPUTS TO LOW LIMIT:
+
+```bash
+ioplus <stack> uout <channel> 0.5
+```
+
+CALIBRATE 0-10V LOW LIMIT:
+
+```bash
+ioplus <stack> cuout <channel> <actual_value>
+```
+
+SET 0-10V OUTPUTS TO HIGH LIMIT:
+
+```bash
+ioplus <stack> uout <channel> 9.5
+```
+
+CALIBRATE 0-10V HIGH LIMIT:
+
+```bash
+ioplus <stack> cuout <channel> <actual_value>
+```
+
+RESET CALIBRATION OF 0-10V OUTPUTS:
+
+```bash
+ioplus <stack> rcuout
+```
 
 ### HOME AUTOMATION CARD SELF TEST
 
 The firmware has two commands for self testing the card. Perform these tests only after power up, with
 all I/O connectors removed.
+
 SELF TESTING THE RELAYS
-Run the command
+
+Run the command:
+
+```bash
 ioplus <stack> reltest
+```
+
 The card will turn all the relays on, in numerical order, at 150mS interval, and then will turn them off
 with the same frequency. The command runs until you stop it from the keyboard. You can hear the
 relays closures and can watch the corresponding LED's lighting.
+
 SELF TESTING WITH THE LOOPBACK CABLE.
+
 All inputs, outputs and relay contacts can be tested using a 3 connector loopback cable as shown below.
 You can buy the cable from us, or make it yourself using 3 of the 9 connector plugs provided (assuming
 you do not need all of them for inputs and outputs)
@@ -370,24 +443,25 @@ you do not need all of them for inputs and outputs)
 ![2023-12-04_19-51](https://github.com/SequentMicrosystems/ioplus-rpi/assets/63238534/bc4118a8-e01d-4298-b960-8ed6d1c2c5d5)
 
 Insert the loopback card into the IO Connector of the Home Automation Card and run the command:
-ioplus <stack> iotest <test>
+```ioplus <stack> iotest <test>```
+
 The optional <test> parameter indicates the number of the test to be run. If not specified, the software
 tries to find the cable and perform the required test. The parameter can have the values 1, 2 or 3.
 
 TEST 1: Self test the GPIOs and Opto-isolated Inputs 1-4 using Relays 1-4. Insert the cable as shown.
-Connectors can be plugged into the Home Automation Card in any order. Run the command
-ioplus <stack> iotest 1
+Connectors can be plugged into the Home Automation Card in any order. Run the command:
+```ioplus <stack> iotest 1```
 
 ![2023-12-04_19-54](https://github.com/SequentMicrosystems/ioplus-rpi/assets/63238534/d3145fe2-8a29-423d-8942-b5c44a6e7374)
 
 TEST 2: Self test the Analog Inputs using the Analog Outputs. Insert the cable as shown. Again,
-connectors can be plugged in any order. Run the command
-ioplus <stack> iotest 2
+connectors can be plugged in any order. Run the command:
+```ioplus <stack> iotest 2```
 
 ![2023-12-04_19-54_1](https://github.com/SequentMicrosystems/ioplus-rpi/assets/63238534/e2346ed5-4507-4b45-bd8e-774ae8c20fcd)
 
 TEST 3: Self test the Open Drain outputs and Opto-Inputs 5-8 using Relays 5-8. Insert the cable as shown
-in any order and run the command
-ioplus <stack> iotest 3
+in any order and run the command:
+```ioplus <stack> iotest 3```
 
 ![2023-12-04_19-55](https://github.com/SequentMicrosystems/ioplus-rpi/assets/63238534/e426421d-bb3e-4d2b-81b8-a0711fea2a34)
