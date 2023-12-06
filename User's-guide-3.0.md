@@ -366,51 +366,51 @@ corresponding group to factory values. After RESET calibration can be restarted.
 The board can be calibrated without an external voltage reference, by first calibrating the outputs and
 then routing the calibrated outputs to corresponding inputs.
 
-### Inputs' calibration
+### Analog Inputs Calibration
 
-1. Apply 0.1V to Analog Inputs
+1. Apply 0.1V to analog input
 
-2. Calibrate analog inputs' low limit:
+2. Calibrate analog input' low limit:
 
 ```bash
 ioplus <stack> cuin <channel> 0.1
 ```
 
-3. Apply 3.2V to Analog Inputs
+3. Apply 3.2V to analog input
 
-4. Calibrate analog inputs' high limit
+4. Calibrate analog input's high limit
 
 ```bash
 ioplus <stack> cuin <channel> 3.2
 ```
 
-### Reset calibration of analog inputs:
+### Reset calibration of analog input:
 
 ```bash
 ioplus <stack> rcuin
 ```
 
-### Calibrate outputs
+### 0-10V Outputs Calibration
 
-1. Set 0-10V outputs to low limit:
+1. Set 0-10V output to low limit:
 
 ```bash
 ioplus <stack> uout <channel> 0.5
 ```
 
-2. Calibrate 0-10V outputs' low limit:
+2. Calibrate 0-10V output's low limit:
 
 ```bash
 ioplus <stack> cuout <channel> <actual_value>
 ```
 
-3. Set 0-10V outputs to high limit:
+3. Set 0-10V output to high limit:
 
 ```bash
 ioplus <stack> uout <channel> 9.5
 ```
 
-4. Calibrate 0-10V outputs' high limit:
+4. Calibrate 0-10V output's high limit:
 
 ```bash
 ioplus <stack> cuout <channel> <actual_value>
