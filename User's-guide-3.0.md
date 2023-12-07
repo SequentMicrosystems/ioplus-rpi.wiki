@@ -54,32 +54,28 @@ The Open Drain Outputs can be used to control analog or digital loads up to 24V 
 ![2023-12-04_19-11](https://github.com/SequentMicrosystems/ioplus-rpi/assets/63238534/d4a1346f-0345-4103-b53b-cec96a364fc7)
 
 2. Mountng hardware
+    - Nine 5-pin 3.5mm pitch connector plugs for relays and I/O's
+    - One 2-pin 3.5mm pitch connector plug for power
+    - Four M2.5x18mm male-female brass standoffs
+    - Four M2.5x5mm brass screws
+    - Four M2.5 brass nuts
+    - Two jumpers for the stack level
 
 ![2023-12-04_19-19](https://github.com/SequentMicrosystems/ioplus-rpi/assets/63238534/0446b7aa-4cce-405c-8cf8-ca9917ef2a58)
 
-  a. Nine 5-pin 3.5mm pitch connector plugs for relays and I/O's
-
-  b. One 2-pin 3.5mm pitch connector plug for power
-
-  c. Four M2.5x18mm male-female brass standoffs
-
-  d. Four M2.5x5mm brass screws
-
-  e. Four M2.5 brass nuts
-
-  f. Two jumpers for the stack level
-
-
 ## Quick Start-up Guide
 
-  1. Plug your Home Automation Card on top of your Raspberry Pi and power up the system.
-  2. Enable I2C communication on Raspberry Pi using raspi-config.
-  3. Install the software from github.com:
+1. Plug your Home Automation Card on top of your Raspberry Pi and power up the system.
+2. Enable I2C communication on Raspberry Pi using raspi-config.
+3. Install the software from github.com:
 ```bash
 cd
 git clone https://github.com/SequentMicrosystems/ioplus-rpi.git
 cd ~/ioplus-rpi
 sudo make install
+```
+4. Run the software:
+```bash
 ioplus
 ```
 The program will respond with a list of available commands.
