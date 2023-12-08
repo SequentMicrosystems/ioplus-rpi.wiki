@@ -330,7 +330,7 @@ sudo raspi-config
 ```bash
 cd
 git clone https://github.com/SequentMicrosystems/ioplus-rpi.git
-cd ~/ioplus-rpi
+cd ioplus-rpi
 sudo make install
 ```
 
