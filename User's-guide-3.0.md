@@ -329,7 +329,7 @@ sudo raspi-config
 
 ![2023-12-04_19-58](https://github.com/SequentMicrosystems/ioplus-rpi/assets/63238534/49451b08-fef6-4bb4-95df-2ae1f0ce5b5c)
 
-2. Install CLI from github:
+2. Install the Home Automation software from github.com:
 
 ```bash
 cd
