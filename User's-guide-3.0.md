@@ -286,7 +286,7 @@ supply must be able to provide the current required by the sum of the four loads
 
 **Opto-Isolated Inputs**:
 - Pull-up Resistor: 1K @ 5V
-- Isolation Resistance: Minimum 10 12 Ω
+- Isolation Resistance: Minimum 10<sup>12</sup> Ω
 
 **Relay Outputs**:
 - Maximum current/voltage: 5A/48V
@@ -303,6 +303,8 @@ the manufacturer’s documentation.
 
 
 ## Mechanical Specifications
+
+![image](https://github.com/SequentMicrosystems/ioplus-rpi/assets/63238534/7302fc35-aba5-478a-b118-fdd1aa2ef5de)
 
 Home Automation and its compatible add-on cards can be mounted in any order. You may also intermix
 cards from other vendors, assuming they do not use the same I2C address (see STACK LEVEL JUMPERS
