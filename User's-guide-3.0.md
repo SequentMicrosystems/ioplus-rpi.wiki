@@ -50,7 +50,7 @@ The Open Drain Outputs can be used to control analog or digital loads up to 24V 
 
 ## What's in Your Kit
 
-1. 3-RELAYS Card for Raspberry Pi
+1. Home Automation Card for Raspberry Pi
 
 ![2023-12-04_19-11](https://github.com/SequentMicrosystems/ioplus-rpi/assets/63238534/d4a1346f-0345-4103-b53b-cec96a364fc7)
 
