@@ -244,7 +244,7 @@ connect up to five Dimmer Controllers on each channel, for a total of 20 dimmabl
 
 ![2023-12-04_19-44](https://github.com/SequentMicrosystems/ioplus-rpi/assets/63238534/57ed4c53-b454-44c1-a8eb-a98c698e7eea)
 
-## Light Dimmers Configuration
+> Light Dimmers Configuration
 
 The Home Automation Card can control any four industrial control devices which requires 0-10V and
 less than 10mA per channel.
