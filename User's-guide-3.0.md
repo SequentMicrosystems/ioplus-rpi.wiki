@@ -44,6 +44,7 @@ only two of the Raspberry Pi’s GPIO pins to manage all eight cards. This featu
 GPIOs available for the user.
 
 The DAC outputs can be used to control 0-10V dimmers, using the on-board 12V power supply.
+
 The Open Drain Outputs can be used to control analog or digital loads up to 24V and 4A.
 
 
