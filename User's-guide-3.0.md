@@ -88,6 +88,7 @@ The program will respond with a list of available commands.
 
 Your Home Automation Card comes with appropriate mounting hardware. Up to eight Home
 Automation Cards can be stacked on top of one Raspberry Pi.
+
 Eight LEDs (LED R1-R8) indicate the status of their respective relay. An LED is lit when the corresponding
 relay is energized.
 
