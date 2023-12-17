@@ -87,8 +87,6 @@ The program will respond with a list of available commands.
 
 ## Board Pinout
 
-![2023-12-04_19-28](https://github.com/SequentMicrosystems/ioplus-rpi/assets/63238534/d3374a67-2509-4084-b7be-989c85e02683)
-
 ![image](https://github.com/SequentMicrosystems/ioplus-rpi/assets/63238534/5b8b05f9-dd45-44b5-a37e-354a889b33a7)
 
 ![image](https://github.com/SequentMicrosystems/ioplus-rpi/assets/63238534/8adee49a-1077-4cf9-9e51-fb57d549e41f)
