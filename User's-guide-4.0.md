@@ -156,7 +156,8 @@ watchdog commands are described by the online help function.
 
 ## Communication Ports
 
-The Home Automation Card has an RS485 Port connected to the Raspberry Pi Serios Port #1 (RS485Tx to GPIO pin 8, RS485Rx to GPIO pin 10) and a 1-Wire interface driven by the local processor.
+The Home Automation Card has an RS485 Port connected to the Raspberry Pi Serial Port #1 (RS485Tx to
+GPIO pin 8, RS485Rx to GPIO pin 10) and a 1-Wire interface driven by the local processor.
 
 ![image](https://github.com/SequentMicrosystems/ioplus-rpi/assets/63238534/dc28d441-b902-4671-8753-91b12a49d584)
 
