@@ -18,11 +18,12 @@ power up to 24V). Control four light dimmers using 0-10V outputs.
 - Eight layer stackable
 - Eight 12-bit A/D inputs
 - Four 13-bit DAC outputs (0-10V dimmers)
-- Four PWM 24V/4A open-drain outputs
+- Four PWM 24V/4A open-drain outputs with settable frequency and number of pulses.
 - Eight optically isolated digital inputs
 - Contact closure/Event counters up to 100 Hz
 - Four Quadrature Encoder inputs
-- 30 GPIOs (26 GPIOs from Raspberry Pi + 4 new)
+- 26 GPIOs (26 GPIOs from Raspberry Pi)
+- One Wire Bus for connecting with 18B20 temperature sensor.
 - Pluggable Connectors 26-16 AWG for all ports
 - On-board hardware watchdog
 - On-board resettable fuse
@@ -45,7 +46,7 @@ GPIOs available for the user.
 
 The DAC outputs can be used to control 0-10V dimmers, using the on-board 12V power supply.
 
-The Open Drain Outputs can be used to control analog or digital loads up to 24V and 4A.
+The Open Drain Outputs can be used to control analog or digital loads up to 24V and 4A.The ports are not equiped with protection diode so, you need to use one if you drive inductive loads.
 
 
 ## What's in Your Kit
