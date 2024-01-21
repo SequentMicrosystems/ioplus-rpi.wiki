@@ -56,7 +56,7 @@ The Open Drain Outputs can be used to control analog or digital loads up to 24V 
 ![image](https://github.com/SequentMicrosystems/ioplus-rpi/assets/63238534/75701dbe-ae37-44a2-b439-98b3927d7df1)
 
 2. Brass standoffs, screws and nuts
-    - Four M2.5x18mm male-female brass standoffs
+    - Four M2.5x19mm male-female brass standoffs
     - Four M2.5x5mm brass screws
     - Four M2.5 brass nuts
 
